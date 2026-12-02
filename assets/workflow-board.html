@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release review board</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas: #eef0f4;
+    --panel: #ffffff;
+    --surface: #f7f8fb;
+    --ink: #17213a;
+    --muted: #4c5870;
+    --rule: #dbe0ea;
+    --accent: #293ab2;
+    --accent-bg: #e9edff;
+    --hold: #874313;
+    --hold-bg: #fff0df;
+    --ready: #146050;
+    --ready-bg: #e4f4ee;
+    --shadow: #1a274615;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #111827;
+      --panel: #192235;
+      --surface: #202b41;
+      --ink: #f2f4fc;
+      --muted: #b5bed1;
+      --rule: #36435c;
+      --accent: #b9c5ff;
+      --accent-bg: #303d70;
+      --hold: #ffc391;
+      --hold-bg: #4c3026;
+      --ready: #a3e5ce;
+      --ready-bg: #1e413b;
+      --shadow: #080c1766;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 16px/1.4 system-ui, sans-serif;
+    padding: 40px 48px;
+  }
+  main {
+    max-width: 1104px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 24px;
+    box-shadow: 0 14px 40px var(--shadow);
+    overflow: hidden;
+  }
+  header { padding: 28px 32px 23px; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(25px, 3.4vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+  header p { margin: 10px 0 0; color: var(--muted); }
+  .demo, .status {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .demo {
+    padding: 5px 9px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+  }
+  .flow, .ledger { list-style: none; margin: 0; padding: 0; }
+  .flow {
+    margin: 0 32px 24px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  .flow li {
+    position: relative;
+    min-width: 0;
+    padding: 12px 18px;
+  }
+  .flow li + li { border-left: 1px solid var(--rule); }
+  .flow li + li::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    border: solid var(--rule);
+    border-width: 1px 1px 0 0;
+    background: var(--surface);
+  }
+  .flow strong { display: block; color: var(--accent); font-size: 14px; }
+  .flow span { display: block; color: var(--muted); font-size: 13px; }
+  .column-labels, .ledger li {
+    display: grid;
+    grid-template-columns: minmax(155px, 0.94fr) minmax(260px, 1.8fr) minmax(180px, 1.12fr);
+    column-gap: 20px;
+    padding: 0 32px;
+  }
+  .column-labels {
+    padding-block: 10px;
+    border-block: 1px solid var(--rule);
+    background: var(--surface);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .ledger li { padding-block: 17px; }
+  .ledger li + li { border-top: 1px solid var(--rule); }
+  .ledger h2 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
+  .ledger p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .criterion strong { display: block; font-size: 14px; font-weight: 650; }
+  .status { padding: 4px 8px; }
+  .revise { color: var(--hold); background: var(--hold-bg); }
+  .accept { color: var(--ready); background: var(--ready-bg); }
+  .wait { color: var(--accent); background: var(--accent-bg); }
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 12px 32px;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--surface);
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 690px) {
+    body { padding: 12px; }
+    main { border-radius: 16px; }
+    header { padding: 16px 16px 14px; }
+    header p { font-size: 13px; margin-top: 7px; }
+    .demo { font-size: 10px; padding: 4px 6px; }
+    .flow {
+      margin: 0 16px 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .flow li { padding: 7px 10px; }
+    .flow li:nth-child(odd) { border-left: 0; }
+    .flow li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .flow li:nth-child(odd)::before { display: none; }
+    .flow li:last-child { grid-column: 1 / -1; }
+    .flow strong { font-size: 12px; }
+    .flow span { font-size: 11px; }
+    .column-labels { display: none; }
+    .ledger li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 9px;
+      row-gap: 4px;
+      padding: 11px 16px;
+    }
+    .ledger li:first-child { border-top: 1px solid var(--rule); }
+    .ledger h2 { font-size: 15px; align-self: center; }
+    .criterion { grid-column: 1 / -1; grid-row: 2; }
+    .criterion strong { font-size: 13px; }
+    .decision { display: contents; }
+    .decision .status { grid-column: 2; grid-row: 1; justify-self: end; font-size: 10px; }
+    .ledger p, .decision p { font-size: 11px; margin: 2px 0 0; }
+    .decision p { grid-column: 1 / -1; grid-row: 3; color: var(--ink); }
+    footer { padding: 9px 16px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<main aria-labelledby="board-title">
+  <header>
+    <div class="top">
+      <h1 id="board-title">Release review board</h1>
+      <span class="demo">Demo data</span>
+    </div>
+    <p>What each change needs before it can ship.</p>
+  </header>
+
+  <ol class="flow" aria-label="Decision flow">
+    <li><strong>Engineer</strong><span>Sets acceptance criteria</span></li>
+    <li><strong>Lead</strong><span>Assigns a single writer</span></li>
+    <li><strong>Builder</strong><span>Delivers the candidate</span></li>
+    <li><strong>Reviewer</strong><span>Checks with a different model</span></li>
+    <li><strong>Engineer</strong><span>Decides what ships</span></li>
+  </ol>
+
+  <div class="column-labels" aria-hidden="true">
+    <span>Change</span><span>Acceptance evidence</span><span>Decision and next step</span>
+  </div>
+  <ul class="ledger" aria-label="Example changes">
+    <li>
+      <h2>Daily export</h2>
+      <div class="criterion">
+        <strong>A late record appears in the correct export.</strong>
+        <p>Reviewer reproduced a cutoff mismatch.</p>
+      </div>
+      <div class="decision">
+        <span class="status revise">Needs revision</span>
+        <p>Builder fixes and adds a regression test.</p>
+      </div>
+    </li>
+    <li>
+      <h2>Recovery guide</h2>
+      <div class="criterion">
+        <strong>An operator can restore a backup from the written steps.</strong>
+        <p>Reviewer completed the restore from a clean install.</p>
+      </div>
+      <div class="decision">
+        <span class="status accept">Review passed</span>
+        <p>Engineer reviews the release candidate.</p>
+      </div>
+    </li>
+    <li>
+      <h2>Display update</h2>
+      <div class="criterion">
+        <strong>The installed display confirms the update.</strong>
+        <p>Lab check passed. Field receipt is pending.</p>
+      </div>
+      <div class="decision">
+        <span class="status wait">Field check due</span>
+        <p>Operator confirms on the destination screen.</p>
+      </div>
+    </li>
+  </ul>
+  <footer><strong>Release authority</strong> · The engineer signs off on field deployment.</footer>
+</main>
+</body>
+</html>
