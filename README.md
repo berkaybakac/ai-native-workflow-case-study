@@ -1,8 +1,8 @@
-# How I ship production changes
+# How I ship production changes with AI coding agents
 
-I built a workflow for running changes in parallel across the production systems I maintain. It handled **hundreds of agent runs within a week**, with **tens running in parallel at peak**.
+**Coding agents write much of the code in the production systems I run, so my work has moved to defining what a correct change is and deciding what ships.** For each change I write down what it must do and how it must fail, and a reviewer on a different model checks the candidate against that brief. A passing test suite is not enough on its own: I held a Windows release after a review showed that a restart could leave a second child’s classroom alert pending.
 
-I set the acceptance criteria and decide what can change. I use a lead to assign scoped work to AI coding agents. An independent reviewer uses a different model to check the release candidate against my brief. I decide what ships. That distinction matters when a test suite passes and a committed notification can still disappear before it reaches a screen.
+A lead agent splits the work into scoped tasks for builder agents, with one writer per repository. Across product maintenance, tooling and portfolio work, this setup has handled **hundreds of agent runs in a week**, with **tens running in parallel at peak**.
 
 [How the workflow works](#how-the-workflow-works) · [What verification caught](#what-verification-caught) · [Measured evidence](#measured-evidence)
 
@@ -23,14 +23,14 @@ I set the acceptance criteria and decide what can change. I use a lead to assign
 
 **Delegation earns scope through evidence.** I tried a backup lead on portfolio decisions. Before expanding its remit, I had a different model review every provisional decision against the original criteria and the artifacts, then recorded what the lead would have to reverse. The regular lead used that review to resolve the decisions and assemble the handoff. I kept release authority.
 
-**Acceptance happens where the change will be used.** I keep release preflight, field checks and release approval distinct. For published work, I check the rendered page and selected assets in both themes and repeat the check signed out after publication. That last check exposed a missing dark-mode image that had rendered locally.
+**Acceptance happens where the change will be used.** I keep release preflight, field checks and release approval distinct. For published work, I check the rendered page and selected assets in both themes and repeat the check signed out after publication. Checking the published README exposed a dark-mode image that existed locally but was missing from the repository.
 
 ## What verification caught
 
-- **A monthly report could overstate its coverage.** The fixtures passed. The reviewer paired an event before midnight with its playback after midnight and exposed a partial month marked complete. The corrected boundary case passed a fresh check.
+- **A monthly report could claim complete results while missing an event.** The original fixtures passed. A reviewer paired a dispatch just before midnight with playback just after the month changed. When the catalogue lacked the entry, the report still said it was complete. A fresh check verified the corrected classification.
 - **A runbook could send an operator looking for records that were already present.** The import rehearsal passed. Following the written readback steps returned only part of the existing inventory. I required a corrected lookup and had the result verified against the manifest.
-- **A committed notification could disappear after a restart.** On the same revision that passed the Windows suite, the reviewer traced a pending alert through a restart and found that the delivery counter could advance without a screen acknowledgement. I held the release.
-- **A timed-out download changed the rollout window.** Preflight stopped before changing the installed system. I used the fixed download budget and a successful fetch of the same bundle from another connection to schedule the next attempt outside operating hours.
+- **A green test suite was not enough to ship.** The Guardian Pickup candidate passed its Windows tests. A review showed that a restart could leave a second child’s classroom alert pending until the kiosk repeated the request. Separately, the usage report counted a successful send as delivery to a screen without an acknowledgement. I held the release.
+- **A stalled field upgrade got a diagnosis instead of more retries.** Preflight stopped each attempt before installation. Server logs showed a similar shortfall for both bundle sizes tested, while another connection downloaded the file in full. I paused retries and chose a download test from the affected site as the next step.
 
 ## Measured evidence
 
@@ -46,3 +46,5 @@ Tagged runs from **28 November to 2 December 2026**, UTC+03:00, across product m
 ### Tools used in December 2026
 
 I used Claude Code for lead and project coordination, Codex with GPT-6.2 Sol and GPT-6.2 Astra for scoped implementation and verification, and Antigravity for the backup-lead trial. The brief, acceptance evidence and release decision carry across tools.
+
+[Production case studies](https://github.com/berkaybakac/berkaybakac/blob/main/case-studies.md) · [GitHub profile](https://github.com/berkaybakac)
